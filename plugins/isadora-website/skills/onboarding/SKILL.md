@@ -68,6 +68,7 @@ Show a short menu. Include only groups and items that really work right now: che
 - Write a post as a draft: *"Write a short post about our new office"*
 - Add an entry to one of the site's own kinds of content, e.g. a testimonial, team member, vacancy or event: use a real kind from `types` in the example, e.g. *"Add this quote from Anna as a testimonial"* (only if the site has such kinds of content)
 - Build a new page on the right layout: *"Make a landing page for our March event"* (only if `site_overview` lists page `templates`)
+- Build a page from the site's own modules, chosen from pictures: *"I would like to build a new page using our modules"* (only if the website tools have `site_page_modules`)
 - Add a temporary notice: *"Add a holiday notice to the home page"*
 - Add photos: *"Add this photo to the top of the About us page"*
 - Social media posts: *"Make a LinkedIn post from our latest post"*

@@ -1,6 +1,6 @@
 ---
 name: build-page
-description: Use when the user wants a new page, or a new page-like entry built from layouts and sections (e.g. a landing page, an event page, an offer page, a service or product page built from blocks), or wants a page "like" an existing one, e.g. "make a landing page for our March event", "create a page like the Services one for our new service", "add a page for our new office". Works on any site: reads the site's own content types, layouts and fields first. Saves it as a draft on the right layout. For a blog post or news item, use **write-post**; for a structured entry with its own fields (testimonial, team member, vacancy, partner, location…), **add-entry**; to change a page that already exists, **edit-page-text** or **edit-page-sections**.
+description: Use when the user wants a new page, or a new page-like entry built from layouts and sections (e.g. a landing page, an event page, an offer page, a service or product page built from blocks), wants to choose from the site's modules, or wants a page "like" an existing one, e.g. "I would like to build a new page using flex modules", "which modules can I use?", "make a landing page for our March event", "create a page like the Services one for our new service", "add a page for our new office". Works on any site: reads the site's own content types, layouts and fields first. Saves it as a draft on the right layout. For a blog post or news item, use **write-post**; for a structured entry with its own fields (testimonial, team member, vacancy, partner, location…), **add-entry**; to change a page that already exists, **edit-page-text** or **edit-page-sections**.
 ---
 
 # Build a new page
@@ -25,6 +25,23 @@ If `site_overview` has no `templates` or `fieldsByTemplate` (an older website pl
 - Reply in the user's language, warm and in plain words. Write the page itself in the site's language and tone (match the language and spelling of existing pages).
 - Say "page", "layout", "section", "block", "button", "draft". Never say template file, field, ACF, flexible content, repeater, layout key, post type or tool names.
 - Keep messages short. Ask one question at a time, and only for what is missing.
+
+## Pages built from modules
+
+If the website tools have `site_page_modules`, and the user asks for modules, sections or blocks, or the page is a general or landing page, follow this section for Steps 1 to 4. Then go on with Step 5. Without that tool, or for a page with a fixed layout, follow the steps below.
+
+1. **Ask first**, one question at a time, only what is missing: what the page is for, who it is for, the one action visitors should take. If the user asked to see the modules, show them first (point 3).
+2. **Ask how to start**, with content first as the recommended way:
+   1. *"Share your text or document, and I'll suggest a module for each part"* (recommended);
+   2. *"Pick the modules yourself from pictures"*;
+   3. *"Start from an existing page"* (then follow Step 3 below).
+3. **Show the modules** by calling `site_page_modules` right away, whenever the user asks which modules there are. Don't list them from `site_overview`, and don't ask whether they want pictures. It shows a card with a picture of each module, which the user can select. When you already have the content, pass the modules that fit as `suggested`. If the user can't see the card, list the modules by name, each with what it is best for. Use the module names the site gives, never names from another site.
+4. **Match the content to the modules.** Keep the user's words and facts. If they have given no content yet, ask for it now, module by module or all at once.
+5. **If no module fits** what the user wants, say so plainly, offer the closest one and say what would be different. If that isn't enough, write a short request they can send to their web team: what the module should show, on which page, and why. Never suggest changing the site's code, and never put code or styling in a text field to imitate a new layout.
+6. **Show the plan** with `site_page_plan`: the modules in order, one line of content for each, and what is `missing`. It saves nothing. Call it again each time the modules change.
+7. **Pass on its warnings as advice**, e.g. *"We recommend up to 2 calls to action on a page. This one has 4. Keep them all?"* The user decides. Don't refuse, and don't repeat a warning they already answered.
+8. **Photos**: ask for them by place and shape, e.g. *"Top banner: one upright photo of your team"*. See **add-photos** for photos on the site and for new ones.
+9. Show the full texts, module by module, and ask: *"Shall I save this as a draft on the site, or would you like changes?"* Save only after a clear yes, with the field names in `moduleFields` from the plan. A module that is filled in automatically needs no content.
 
 ## Step 1 · Understand the page
 
@@ -80,7 +97,7 @@ Use the block names of the chosen layout, in plain words.
 Then the texts of each block. Keep to the length of the same block on the example page. Follow the field instructions from `fieldGroups` (`instructions`, `maxlength`, `choices`, e.g. a colour picked from the listed choices only).
 
 - **Buttons and links**: point them to real pages of the site. Find them with `site_content_inventory` or from the example page. Never invent an address. If unknown, ask.
-- **Photos**: only photos already on the site (`site_find_media`, see **add-photos**). The tools can't upload; ask the user to upload in WordPress (**Media → Add New**) and tell you the name, or leave the photo from the copied page and say so.
+- **Photos**: only photos already on the site (`site_find_media`, see **add-photos**). For new ones, offer an upload link (`site_media_upload_link`, see **add-photos**) if the tools have it; otherwise ask the user to upload in WordPress (**Media → Add New**) and tell you the name. Or leave the photo from the copied page and say so.
 - **Forms**: keep the form of the example page. The tools can't create forms.
 - **Search engines**: suggest a title of about 50 to 60 characters and a description of about 120 to 155 characters. They can be saved after the draft exists, with `site_update_post` → `changes.seo` (preview first), if the user wants.
 
@@ -113,6 +130,7 @@ Never say the page is published or in the menu: the tools can't do either.
 ## Never
 
 - Publish, or say a page is live.
+- Change the site's code, or suggest it as a way to get a new layout.
 - Make up facts, prices, offer terms, statistics, quotes, awards or customer names.
 - Build a second home, pricing or contact page without the user asking for it.
 - Change or delete the page you copied from.

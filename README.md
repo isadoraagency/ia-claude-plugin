@@ -50,7 +50,7 @@ The content checks (links, facts, content that needs attention, improving text) 
 
 Charts and before-and-after screenshots need the newer website plugin (the `show_report` and `site_capture_prepare` tools). Screenshots are taken in your own browser with Claude in Chrome and kept on your website for 30 days; no outside service is used.
 
-The skills work best with the newer website plugin on the server, which has text inside page sections, page layouts and their sections, send-for-review, the change log and earlier versions. Building pages on a layout and changing sections need the version with page templates (`templates` and `fieldsByTemplate` in the site overview). With an older one they still work, but text inside page sections has to be changed by hand in WordPress.
+The skills work best with the newer website plugin on the server, which has text inside page sections, page layouts and their sections, send-for-review, the change log and earlier versions. Choosing modules from pictures, the page plan and the photo upload link need the version with `site_page_modules` and `site_media_upload_link`. Building pages on a layout and changing sections need the version with page templates (`templates` and `fieldsByTemplate` in the site overview). With an older one they still work, but text inside page sections has to be changed by hand in WordPress.
 
 ## Safe by default
 
@@ -71,10 +71,10 @@ The skills work best with the newer website plugin on the server, which has text
 | edit-page-sections | Adds, removes and moves sections and list items, changes buttons, photos and options in sections, and switches a page's layout, with a preview first |
 | write-post | Writes posts and other article-like entries, filling the site's own extra fields, and saves them as drafts or sends them for review |
 | add-entry | Adds and updates entries of the site's own content types (testimonials, team, vacancies, events, partners, locations…) by their fields and in the shape of existing entries, as drafts, and finds entries with missing details |
-| build-page | Builds a new page or custom content entry on the site's own layouts and fields, starting from a similar page, and saves it as a draft or sends it for review |
+| build-page | Builds a new page or custom content entry on the site's own layouts and fields, from the user's content, from modules chosen by picture or from a similar page, checks the plan against the site's layout rules, and saves it as a draft or sends it for review |
 | undo-change | Puts back earlier text or a whole earlier version, with a preview first |
 | site-notice | Adds or removes temporary notices |
-| add-photos | Places photos from your site on pages and posts, and writes their descriptions |
+| add-photos | Places photos on pages and posts, gives you a link to upload new ones, and writes their descriptions |
 | seo-check | Checks a page for search engines and suggests fixes |
 | social-post | Turns website content into social media posts |
 | weekly-summary | Gives a short overview of the site |

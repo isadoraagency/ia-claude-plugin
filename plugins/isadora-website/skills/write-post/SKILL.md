@@ -53,7 +53,7 @@ Make any changes the user asks for and show the updated parts.
 - Save the post as a **draft** with `site_create_draft`. Never publish in this step.
 - If someone else approves posts before they go out, and the tool offers a `status` option, offer to send it for review: `status: "pending"` and a short `review_note`. It then waits under **Pending** in WordPress, with the note at the top of its editor.
 - Set the title, text, summary, category and tags (`terms`), and the extra fields (`fields`). Give the category in the same call as the fields that depend on it: the site adds those fields only once the post is in that category. If the tool warns "Unknown field", the field isn't part of this kind of post or category: fix the name from the list in the warning, or leave it out and say so.
-- For the main photo, follow the **add-photos** skill. The tools can use a photo that is already on the site as the post's main photo. They can't upload a photo sent in the chat: ask the user to upload it in WordPress (**Media → Add New**) first and tell you its name, or add it themselves after saving.
+- For the main photo, follow the **add-photos** skill. The tools can use a photo that is already on the site as the post's main photo. They can't take a photo straight from the chat: give an upload link (`site_media_upload_link`) if the tools have it, or ask the user to upload it in WordPress (**Media → Add New**) first and tell you its name, or add it themselves after saving.
 - After saving, check the result: read the post back if the tools can read this kind of content. Otherwise check what the save returned.
 - Share the preview link and say it is not visible to visitors yet.
 

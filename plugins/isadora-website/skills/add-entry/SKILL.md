@@ -51,7 +51,7 @@ Work out from the user's message, notes, email or pasted text what goes in each 
 - **People's own words stay their own.** For a quote, review or testimonial, use the person's words. Only fix obvious typos, and shorten only with "…" and the user's OK. Never add praise they didn't write. If it's not clear the person agreed to be quoted by name, ask the user to confirm.
 - **Personal data**: put on the site only what the user wants shown (e.g. first name and last initial, no private email or phone). Ask if unsure.
 - **Links**: only real addresses from the user or the site. Point buttons to real pages of the site (find them with `site_content_inventory`).
-- **Photos and logos**: only ones already on the site (`site_find_media`, see **add-photos**). The tools can't upload; ask the user to upload in WordPress (**Media → Add New**) and tell you the name, or leave the photo out and say so.
+- **Photos and logos**: only ones already on the site (`site_find_media`, see **add-photos**). For new ones, offer an upload link (`site_media_upload_link`, see **add-photos**) if the tools have it; otherwise ask the user to upload in WordPress (**Media → Add New**) and tell you the name. Or leave the photo out and say so.
 - **Dates and choices**: follow the field's format and pick from its listed `choices` only.
 - **Topics**: prefer existing ones from `terms`. Suggest a new one only if nothing fits, and say so.
 

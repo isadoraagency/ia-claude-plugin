@@ -52,7 +52,7 @@ A section's whole value is saved at once, so build the complete new value from t
 - **Duplicate**: copy the item and change what the user asked.
 - **Add to a list** (cards, steps, questions, logos): add an item with the same parts as the others. Respect the limits in `fieldGroups` (`max`, e.g. at most 3 cards): if the list is full, say so and ask what to replace.
 - **Change a button**: the button's address must be a real page of the site (`site_content_inventory`) or a page the user gave. Keep its label and how it opens unless asked.
-- **Swap a photo**: find it with `site_find_media` (see **add-photos**). A photo in a section is saved as the photo's number from `site_find_media`. The tools can't upload; ask the user to upload it in WordPress (**Media → Add New**) first.
+- **Swap a photo**: find it with `site_find_media` (see **add-photos**). A photo in a section is saved as the photo's number from `site_find_media`. For a new photo, offer an upload link (`site_media_upload_link`, see **add-photos**) if the tools have it; otherwise ask the user to upload in WordPress (**Media → Add New**) and tell you the name.
 - **Change an option** (a colour, a style): use only the `choices` listed in `fieldGroups` for that part. Show their labels to the user, not their values.
 - **Change a single text inside a section**: that's simpler with a replacement; follow **edit-page-text**.
 

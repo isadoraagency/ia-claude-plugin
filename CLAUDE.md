@@ -12,7 +12,7 @@ Skills live at `plugins/isadora-website/skills/<skill-name>/SKILL.md`. This repo
 
 ## Promise only what the tools can do
 
-Before a skill tells Claude to do something on the site, check that a website tool can do it (see the tools in the website plugin's README on the server). If the tools can't, say what the user can do in WordPress instead. For example, the tools never publish or upload photos.
+Before a skill tells Claude to do something on the site, check that a website tool can do it (see the tools in the website plugin's README on the server). If the tools can't, say what the user can do in WordPress instead. For example, the tools never publish, and can't take a photo from the chat (the user uploads it through a link from `site_media_upload_link`).
 
 ## Every skill that uses the website tools starts with this guard
 
